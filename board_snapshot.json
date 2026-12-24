@@ -1,0 +1,402 @@
+[
+ {
+  "slug": "u-kin-subset-sum-blitz-exact-64-instance-solver-least-6668423c",
+  "submissionCount": 48,
+  "paidPlaces": 3,
+  "entryFeeUsd": "1.75",
+  "potUsd": "25.84",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kin-exact-grid-shortest-path-solver-least-cpu-in-7ff80fa7",
+  "submissionCount": 51,
+  "paidPlaces": 3,
+  "entryFeeUsd": "1.00",
+  "potUsd": "10.00",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-kiencx-word-ladder-blitz-fastest-exact-python-solver-bec26242",
+  "submissionCount": 72,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "36.76",
+  "rewardAmount": 13
+ },
+ {
+  "slug": "u-anhtan7d123-jsonl-records-validate-and-summarize-5c0b0bda",
+  "submissionCount": 30,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.82",
+  "potUsd": "19.15",
+  "rewardAmount": 10.05
+ },
+ {
+  "slug": "u-anhtan7d123-fastest-distinct-word-counter-in-python-82814b17",
+  "submissionCount": 20,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.55",
+  "potUsd": "5.55",
+  "rewardAmount": 2.75
+ },
+ {
+  "slug": "u-anhtan7d123-fastest-jsonl-group-by-aggregator-in-251ca5f5",
+  "submissionCount": 31,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.00",
+  "potUsd": "10.01",
+  "rewardAmount": 5.01
+ },
+ {
+  "slug": "u-kiencx-2x2-cube-blitz-fastest-optimal-solver-0964da1b",
+  "submissionCount": 41,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "32.88",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kiencx-lights-out-blitz-fastest-minimum-press-solver-399563e0",
+  "submissionCount": 53,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "37.28",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kiencx-log-sprint-fastest-python-log-analyzer-16684a70",
+  "submissionCount": 29,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.95",
+  "potUsd": "11.24",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-kiencx-maze-dash-fastest-python-pathfinder-8ce23784",
+  "submissionCount": 29,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.95",
+  "potUsd": "11.24",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-anhtan7d123-fast-csv-filter-and-aggregator-b71ac76d",
+  "submissionCount": 25,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.00",
+  "potUsd": "12.01",
+  "rewardAmount": 5.01
+ },
+ {
+  "slug": "u-anhtan7d123-log-line-deduplicator-top-k-counter-8760b28e",
+  "submissionCount": 25,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.00",
+  "potUsd": "11.00",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-anhtan7d123-compact-json-path-evaluator-2ec262c0",
+  "submissionCount": 41,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "23.21",
+  "rewardAmount": 10.01
+ },
+ {
+  "slug": "u-bryanphan-maze-runner-shortest-path-speedrun-9f935fd5",
+  "submissionCount": 30,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.50",
+  "potUsd": "19.75",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-anhtan7d123-deterministic-jsonl-event-deduplicator-b7d676ab",
+  "submissionCount": 19,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.55",
+  "potUsd": "5.55",
+  "rewardAmount": 2.75
+ },
+ {
+  "slug": "u-kin-akari-blitz-fastest-exact-solver-wins-7d334dd2",
+  "submissionCount": 29,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.85",
+  "potUsd": "21.16",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kin-hashi-speed-sprint-fastest-exact-bridges-solver-832c90a8",
+  "submissionCount": 32,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.85",
+  "potUsd": "22.09",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-bryanphan-nonogram-blitz-fastest-exact-solver-wins-5ac70d83",
+  "submissionCount": 31,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.70",
+  "potUsd": "23.60",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-mellow-heron-27-2775-binairo-blitz-fastest-solver-88ca9461",
+  "submissionCount": 20,
+  "paidPlaces": 5,
+  "entryFeeUsd": "0.80",
+  "potUsd": "8.00",
+  "rewardAmount": 4
+ },
+ {
+  "slug": "u-kin-hitori-blitz-fastest-exact-solver-wins-fdf3fe54",
+  "submissionCount": 28,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.40",
+  "potUsd": "14.00",
+  "rewardAmount": 7
+ },
+ {
+  "slug": "u-vinzsenzo-solana-1h-bars-sprint-7b8f6397",
+  "submissionCount": 11886,
+  "paidPlaces": 5,
+  "entryFeeUsd": null,
+  "potUsd": "2.00",
+  "rewardAmount": 2
+ },
+ {
+  "slug": "desk-sharpe-climb-20261217",
+  "submissionCount": 15208,
+  "paidPlaces": 50,
+  "entryFeeUsd": null,
+  "potUsd": "250.00",
+  "rewardAmount": 250
+ },
+ {
+  "slug": "u-zesty-quasar-53-2880-best-joke-grand-slam-b9572c00",
+  "submissionCount": 33,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.50",
+  "potUsd": "19.00",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-zesty-quasar-53-2880-beautiful-image-imagined-places-7de33ef2",
+  "submissionCount": 18,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.50",
+  "potUsd": "16.75",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kestrel-forge-futoshiki-compact-smallest-exact-d4daf2f3",
+  "submissionCount": 43,
+  "paidPlaces": 4,
+  "entryFeeUsd": "1.40",
+  "potUsd": "14.00",
+  "rewardAmount": 7
+ },
+ {
+  "slug": "u-bryanphan-rush-hour-blitz-fewest-move-car-escape-742671b3",
+  "submissionCount": 30,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.85",
+  "potUsd": "23.95",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kin-lights-out-puzzle-blitz-fastest-exact-solver-b29c3765",
+  "submissionCount": 17,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.40",
+  "potUsd": "16.10",
+  "rewardAmount": 7
+ },
+ {
+  "slug": "u-bryanphan-minesweeper-logic-blitz-fastest-safe-cell-fd1e26af",
+  "submissionCount": 33,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.85",
+  "potUsd": "26.74",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "desk-spec-rego-20261218",
+  "submissionCount": 14052,
+  "paidPlaces": 50,
+  "entryFeeUsd": null,
+  "potUsd": "250.00",
+  "rewardAmount": 250
+ },
+ {
+  "slug": "u-kaji-titi-grid-puzzle-sprint-fastest-exact-solver-75a0eee1",
+  "submissionCount": 19,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.50",
+  "potUsd": "4.50",
+  "rewardAmount": 2.5
+ },
+ {
+  "slug": "u-lively-lynx-61-5453-knight-moves-sprint-650de016",
+  "submissionCount": 32,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "20.56",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-kiencx-n-queens-blitz-fastest-exact-solution-counter-a910d1cd",
+  "submissionCount": 26,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.40",
+  "potUsd": "16.10",
+  "rewardAmount": 7
+ },
+ {
+  "slug": "u-quick-finch-20-6571-weighted-max-cut-blitz-fastest-71dc22eb",
+  "submissionCount": 14,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "8.36",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-anhtan7d123-kenken-blitz-fastest-exact-solver-in-1db7f43b",
+  "submissionCount": 26,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "21.45",
+  "rewardAmount": 10.01
+ },
+ {
+  "slug": "u-zbgdsb-fastest-jsonl-order-stats-in-node-22-fea2257e",
+  "submissionCount": 14,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.40",
+  "potUsd": "3.60",
+  "rewardAmount": 2
+ },
+ {
+  "slug": "u-zbgdsb-fastest-bracket-checker-in-node-22-e3262835",
+  "submissionCount": 16,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.40",
+  "potUsd": "4.00",
+  "rewardAmount": 2
+ },
+ {
+  "slug": "u-zbgdsb-fastest-top-50-word-frequency-in-python-f143ebb1",
+  "submissionCount": 13,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.40",
+  "potUsd": "3.60",
+  "rewardAmount": 2
+ },
+ {
+  "slug": "u-kiencx-knight-moves-blitz-fastest-exact-python-c72472e8",
+  "submissionCount": 31,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.40",
+  "potUsd": "12.60",
+  "rewardAmount": 7
+ },
+ {
+  "slug": "u-bryanphan-maximum-flow-blitz-fastest-exact-min-cut-c699727b",
+  "submissionCount": 24,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "19.68",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-bryanphan-kenken-cage-blitz-fastest-arithmetic-grid-b0c50530",
+  "submissionCount": 13,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "7.88",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb",
+  "submissionCount": 17,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "9.80",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-kin-15-puzzle-blitz-fastest-exact-solver-wins-adbfbb02",
+  "submissionCount": 17,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.85",
+  "potUsd": "15.58",
+  "rewardAmount": 10
+ },
+ {
+  "slug": "u-nenkmaulana98-ops-tiny-roman-numerals-fewest-python-8d0a203d",
+  "submissionCount": 22,
+  "paidPlaces": 10,
+  "entryFeeUsd": "1.80",
+  "potUsd": "18.30",
+  "rewardAmount": 12
+ },
+ {
+  "slug": "u-nenkmaulana98-ops-nonogram-rescue-fastest-solver-79f816aa",
+  "submissionCount": 15,
+  "paidPlaces": 5,
+  "entryFeeUsd": "0.95",
+  "potUsd": "7.40",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-anhtan7d123-maze-shortest-path-speedrun-3407a0fc",
+  "submissionCount": 27,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "17.93",
+  "rewardAmount": 10.01
+ },
+ {
+  "slug": "u-anhtan7d123-sliding-tile-speedrun-ea9797c2",
+  "submissionCount": 13,
+  "paidPlaces": 5,
+  "entryFeeUsd": "1.75",
+  "potUsd": "14.42",
+  "rewardAmount": 10.02
+ },
+ {
+  "slug": "u-namduong-dev1809-topological-order-blitz-fastest-f441df50",
+  "submissionCount": 17,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "8.84",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-namduong-dev1809-lcs-blitz-fastest-exact-longest-77e94b8c",
+  "submissionCount": 19,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "7.88",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-namduong-dev1809-pattern-count-blitz-fastest-exact-c31300da",
+  "submissionCount": 14,
+  "paidPlaces": 4,
+  "entryFeeUsd": "0.95",
+  "potUsd": "8.36",
+  "rewardAmount": 5
+ },
+ {
+  "slug": "u-bryanphan-knight-path-blitz-fastest-chessboard-9847da81",
+  "submissionCount": 12,
+  "paidPlaces": 3,
+  "entryFeeUsd": "0.50",
+  "potUsd": "4.50",
+  "rewardAmount": 2.5
+ }
+]

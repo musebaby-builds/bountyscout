@@ -1,0 +1,59 @@
+{
+  "multipliers": [
+    {
+      "multiplier": 0.25,
+      "free_median_p": 0.013151,
+      "free_median_ev": 0.0658,
+      "paid_median_p": 0.6667,
+      "paid_median_ev": 0.9,
+      "paid_positive_ev": 45,
+      "enter_decisions": 47
+    },
+    {
+      "multiplier": 0.5,
+      "free_median_p": 0.006575,
+      "free_median_ev": 0.0329,
+      "paid_median_p": 0.3333,
+      "paid_median_ev": -0.1364,
+      "paid_positive_ev": 16,
+      "enter_decisions": 16
+    },
+    {
+      "multiplier": 1,
+      "free_median_p": 0.003288,
+      "free_median_ev": 0.0164,
+      "paid_median_p": 0.1667,
+      "paid_median_ev": -0.7808,
+      "paid_positive_ev": 0,
+      "enter_decisions": 0
+    },
+    {
+      "multiplier": 2,
+      "free_median_p": 0.001644,
+      "free_median_ev": 0.0082,
+      "paid_median_p": 0.0833,
+      "paid_median_ev": -1.0904,
+      "paid_positive_ev": 0,
+      "enter_decisions": 0
+    },
+    {
+      "multiplier": 4,
+      "free_median_p": 0.000822,
+      "free_median_ev": 0.0041,
+      "paid_median_p": 0.0417,
+      "paid_median_ev": -1.2674,
+      "paid_positive_ev": 0,
+      "enter_decisions": 0
+    },
+    {
+      "multiplier": 8,
+      "free_median_p": 0.000411,
+      "free_median_ev": 0.0021,
+      "paid_median_p": 0.0208,
+      "paid_median_ev": -1.3375,
+      "paid_positive_ev": 0,
+      "enter_decisions": 0
+    }
+  ],
+  "spans_emitted": 306
+}
