@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BountyScout — price the field before you enter it</title>
+<meta name="description" content="My bounty agent entered 4 contests and earned $0. Sentry traces showed it was picking 0.33% fields. BountyScout now prices every field first: P(place), EV, enter/skip.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#11161d; --panel2:#151c25; --line:#26303d;
+    --text:#e6edf3; --muted:#93a1b0; --red:#ff5147; --green:#3fb950;
+    --blue:#5b6cff; --amber:#d29922; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 64px}
+  header{padding:44px 0 8px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:0 0 14px;font-weight:800}
+  h1 .zero{color:var(--red)} h1 .pct{color:var(--green)}
+  .lede{font-size:clamp(16px,2.6vw,20px);color:#c9d4e0;margin:0 0 22px;max-width:760px}
+  .lede strong{color:var(--text)}
+  .cover{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;display:block}
+  .scorecard{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
+  .stat b{display:block;font-size:clamp(20px,4vw,30px);font-family:var(--mono);font-weight:700}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .stat.g b{color:var(--green)} .stat.b b{color:#8b96ff} .stat.a b{color:var(--amber)}
+  .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
+  section{margin-top:44px}
+  h2{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
+  h2 .bar{display:inline-block;width:34px;height:8px;border-radius:4px;background:var(--blue);
+    vertical-align:middle;margin-right:12px}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:780px}
+  code{font-family:var(--mono);font-size:.92em;background:var(--panel2);
+    border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .presets button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .presets button:hover{border-color:var(--blue)}
+  .presets button.active{border-color:var(--green);color:var(--green)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;
+    font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-size:20px;font-family:var(--mono);padding:12px 14px}
+  input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .res{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .res b{display:block;font-family:var(--mono);font-size:clamp(20px,4.5vw,32px)}
+  .res span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .decision{margin-top:14px;border-radius:12px;padding:16px 18px;font-size:17px;
+    border:1px solid var(--line);background:var(--panel2)}
+  .decision .tag{font-family:var(--mono);font-weight:700;font-size:19px}
+  .decision.enter{border-color:var(--green)} .decision.enter .tag{color:var(--green)}
+  .decision.skip{border-color:var(--red)} .decision.skip .tag{color:var(--red)}
+  .decision.unpriced{border-color:var(--amber)} .decision.unpriced .tag{color:var(--amber)}
+  .formula{font-family:var(--mono);font-size:13.5px;color:var(--muted);margin:14px 2px 0;
+    overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+  figure{margin:0 0 26px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:12px}
+  figure img{width:100%;height:auto;border-radius:8px;display:block}
+  figcaption{font-size:14px;color:var(--muted);padding:10px 4px 2px}
+  figcaption strong{color:var(--text)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .linkcard{display:block;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:18px;color:var(--text);text-decoration:none}
+  .linkcard:hover{border-color:var(--blue)}
+  .linkcard b{font-size:17px} .linkcard p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6}
+  pre code{background:none;border:none;padding:0}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
+    color:var(--muted);font-size:14px}
+  @media (max-width:720px){
+    .scorecard{grid-template-columns:repeat(2,1fr)}
+    .scorecard .stat:last-child{grid-column:span 2}
+    .grid{grid-template-columns:1fr}
+    .results{grid-template-columns:1fr}
+    .links{grid-template-columns:1fr}
+    .calc{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">BountyScout · Sentry Agent Tracing Challenge</p>
+  <h1>My bounty agent earned <span class="zero">$0</span> picking
+      <span class="pct">0.33%</span> fields.<br>Now it prices first.</h1>
+  <p class="lede">Four contest entries, <strong>$0 earned</strong> — not because the code
+  failed, but because the agent kept entering fields where its chance of placing was
+  <strong>0.33%</strong>. BountyScout audits a contest with deterministic tools, traces
+  every step in Sentry, and refuses to enter until the field is priced:
+  <strong>P(place), expected value, enter or skip</strong>.</p>
+  <img class="cover" src="assets/cover.png" alt="Cover: $0 to 0.33% — Sentry traces showed it was picking 0.33% fields. Now it prices first.">
+  <div class="scorecard">
+    <div class="stat b"><b>117</b><span>agent runs in Sentry Explore (24h)</span></div>
+    <div class="stat b"><b>833</b><span>tool calls traced</span></div>
+    <div class="stat"><b>48</b><span>distinct contest pages audited</span></div>
+    <div class="stat g"><b>11/11</b><span>held-out deadline exact matches*</span></div>
+    <div class="stat a"><b>675/110</b><span>real provider tokens in/out, same prompt</span></div>
+  </div>
+  <p class="note">*12 never-seen pages, predictions pre-registered; 1 page 404'd, and one
+  prediction (disagreement rate) missed — reported, not hidden. Token counts are
+  provider-reported (<code>usageMetadata</code>), not estimated: the old chars/4
+  estimate said 781 in, overcounting by ~16%.</p>
+</header>
+
+<section id="calculator">
+  <h2><span class="bar"></span>Price a field yourself</h2>
+  <p class="sub">The exact pricing tool from the agent (<code>win_probability</code>),
+  running in your browser. Decision rule, same as in production:
+  <strong>enter only if EV &gt; 0 and P(place) ≥ 1%</strong> — the 1% floor is a
+  policy choice, stated as such in the post. Try the three real cases:</p>
+
+  <div class="calc">
+    <div class="presets">
+      <button type="button" data-case="crowded" class="active">😱 15,208-entry free field</button>
+      <button type="button" data-case="small">✅ 40-entry clean field</button>
+      <button type="button" data-case="paid">💸 Median paid field (by EV)</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="subs">Submissions</label>
+        <input id="subs" type="number" min="0" step="1" value="15208" inputmode="numeric">
+      </div>
+      <div>
+        <label for="paid">Paid places</label>
+        <input id="paid" type="number" min="0" step="1" value="50" inputmode="numeric">
+      </div>
+      <div>
+        <label for="pot">Prize pool (USD)</label>
+        <input id="pot" type="number" min="0" step="any" value="250" inputmode="decimal">
+      </div>
+      <div>
+        <label for="fee">Entry fee (USD)</label>
+        <input id="fee" type="number" min="0" step="any" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <div class="results">
+      <div class="res"><b id="r-p">—</b><span>P(place)</span></div>
+      <div class="res"><b id="r-ev">—</b><span>Expected value</span></div>
+      <div class="res"><b id="r-pay">—</b><span>Payout if placed</span></div>
+    </div>
+    <div class="decision skip" id="r-decision" role="status" aria-live="polite"></div>
+    <p class="formula">p_place = paid_places / submissions &nbsp;·&nbsp;
+      EV = p_place × (prize_pool / paid_places) − entry_fee = prize_pool / submissions − entry_fee
+      &nbsp;·&nbsp; enter ⇔ EV &gt; 0 ∧ p_place ≥ 0.01</p>
+    <p class="note" id="case-note"></p>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2><span class="bar"></span>Evidence from Sentry</h2>
+  <p class="sub">Deterministic code judges, the model explains — and a disagreement
+  check cross-examines the model against tool evidence. Every run is one trace;
+  disagreement, fallback and unpriced fields fire grouped Sentry Issues.</p>
+
+  <figure>
+    <img src="assets/demo.gif" alt="Animated demo of BountyScout auditing a contest page and pricing the field" loading="lazy">
+    <figcaption><strong>Demo.</strong> One audit end to end: fetch rules → extract
+    deadline evidence → risk scan → price the field → model verdict checked against
+    tool evidence.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/07-explore-overview.png" alt="Sentry Explore overview showing 117 agent runs and 833 tool calls" loading="lazy">
+    <figcaption><strong>Scale.</strong> Sentry Explore, 24h: 117 agent runs, 833 tool
+    calls across 48 distinct contest pages — distinct objects and scenarios, not
+    repeated identical inputs.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/08-issues-tripwires.png" alt="Sentry Issues grouped by tripwire: tool-model disagreement, unpriced field, fallback" loading="lazy">
+    <figcaption><strong>Tripwires.</strong> Disagreement (8 events), unpriced field and
+    all-models-failed fallback fire grouped Sentry Issues via
+    <code>capture_message</code> fingerprints — failures page you instead of hiding
+    in a green trace.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/10-chat-real-tokens.png" alt="Chat span attributes showing provider-reported tokens: 675 in, 110 out, token_count_is_estimate false" loading="lazy">
+    <figcaption><strong>Real tokens.</strong> Chat span with provider-reported usage:
+    675 in / 110 out, <code>token_count_is_estimate: false</code>. The previous
+    chars/4 estimate (781 in) overcounted input by ~16%.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/11-injection-trace.png" alt="Trace waterfall of an adversarial fake-deadline page, with a yellow disagreement tripwire warning" loading="lazy">
+    <figcaption><strong>Adversarial test.</strong> A planted fake deadline fooled the
+    model; the tool extracted the real date and the disagreement tripwire (yellow
+    warning row) caught it. A planted fake entry fee fooled both — that miss is
+    reported in the post, not hidden.</figcaption>
+  </figure>
+</section>
+
+<section id="links">
+  <h2><span class="bar"></span>Read it, run it</h2>
+  <div class="links">
+    <a class="linkcard" href="https://dev.to/haobuilds/my-bounty-agent-entered-4-contests-and-earned-0-sentry-traces-showed-it-was-picking-033-fields-1ag5">
+      <b>📝 The DEV post</b>
+      <p>Full write-up: six findings, held-out validation, adversarial results,
+      sensitivity sweep, and every number traced to a real run.</p>
+    </a>
+    <a class="linkcard" href="https://github.com/musebaby-builds/bountyscout">
+      <b>💻 The code</b>
+      <p>Agent, batch audit, sensitivity sweep, held-out and adversarial suites.
+      One dependency (<code>sentry-sdk</code>); the rest is Python 3.12 stdlib.</p>
+    </a>
+  </div>
+  <p class="sub" style="margin-top:20px">Zero-setup reproduction — no network, no API
+  key, no DSN. Real tools on a fixture page, full span tree and pricing decision:</p>
+  <pre><code>git clone https://github.com/musebaby-builds/bountyscout &amp;&amp; cd bountyscout
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+.venv/bin/python agent.py --mock-mode
+
+# Price the 0.33% field against a real page (your own DSN):
+FIELD_SUBMISSIONS=15208 FIELD_PAID_PLACES=50 FIELD_POT_USD=250 \
+  SENTRY_DSN=&lt;your-dsn&gt; .venv/bin/python agent.py https://dev.to/challenges/sentry-2026-12-02</code></pre>
+</section>
+
+<footer>
+  <p><strong>Honest boundary:</strong> EV assumes uniform skill
+  (<code>EV = prize_pool / submissions − fee</code>) — it ranks fields, it does not
+  predict placement, and a planted fake entry fee still fools both the risk scan and
+  the model. Built with AI assistance; every number on this page comes from real
+  runs on 2026-12-24 (Asia/Kuching) or the saved 50-field board snapshot.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CASES = {
+    crowded: {subs:15208, paid:50, pot:250, fee:0,
+      note:"Real field from the 50-bounty board snapshot (desk-sharpe): 15,208 submissions, " +
+           "50 paid places, $250 pool, free entry. EV is barely positive (+$0.0164) but " +
+           "P(place) = 0.33% is under the 1% floor — this is the field shape that earned $0."},
+    small: {subs:40, paid:10, pot:500, fee:0,
+      note:"Clean happy-path case from the adversarial suite: 40 submissions, 10 paid " +
+           "places, $500 pool, free entry. P(place) = 25%, EV = +$12.50 — enter."},
+    paid: {subs:26, paid:5, pot:16.10, fee:1.40,
+      note:"The median paid field by EV among the board's 47 paid fields (median P(place) " +
+           "across them: 16.7%; median EV: −$0.78). High placement chance, negative EV: " +
+           "the entry fee eats the prize. Skip — 0 of 47 paid fields had positive EV."}
+  };
+  var els = {
+    subs: document.getElementById("subs"), paid: document.getElementById("paid"),
+    pot: document.getElementById("pot"), fee: document.getElementById("fee"),
+    p: document.getElementById("r-p"), ev: document.getElementById("r-ev"),
+    pay: document.getElementById("r-pay"), dec: document.getElementById("r-decision"),
+    note: document.getElementById("case-note")
+  };
+  function fmtPct(p){ return (p*100).toFixed(p < 0.01 ? 2 : 1) + "%"; }
+  function fmtUsd(v){
+    var sign = v < 0 ? "−" : "+";
+    return sign + "$" + Math.abs(v).toFixed(Math.abs(v) < 1 ? 4 : 2);
+  }
+  // Same logic as agent.py tool_win_probability():
+  //   p_place = paid / subs; ev = p_place * (pot / paid) - fee
+  //   decision = "enter" if ev > 0 and p_place >= 0.01 else "skip-field-too-crowded"
+  //   unpriceable input -> "do-not-enter-unpriced"
+  function price(subs, paid, pot, fee){
+    if(!(subs > 0) || !(paid > 0) || !(pot >= 0) || !(fee >= 0) || paid > subs){
+      return {priced:false, decision:"do-not-enter-unpriced"};
+    }
+    var p = paid / subs;
+    var ev = p * (pot / paid) - fee;
+    return {priced:true, p:p, ev:ev, payout:pot / paid,
+            decision:(ev > 0 && p >= 0.01) ? "enter" : "skip-field-too-crowded"};
+  }
+  function render(){
+    var r = price(parseFloat(els.subs.value), parseFloat(els.paid.value),
+                  parseFloat(els.pot.value), parseFloat(els.fee.value));
+    if(!r.priced){
+      els.p.textContent = "—"; els.ev.textContent = "—"; els.pay.textContent = "—";
+      els.dec.className = "decision unpriced";
+      els.dec.innerHTML = "<span class='tag'>do-not-enter-unpriced</span> — " +
+        "this field can't be priced from those inputs, so the agent refuses to enter.";
+      return;
+    }
+    els.p.textContent = fmtPct(r.p);
+    els.ev.textContent = fmtUsd(r.ev);
+    els.ev.style.color = r.ev > 0 ? "var(--green)" : "var(--red)";
+    els.pay.textContent = "$" + r.payout.toFixed(2);
+    if(r.decision === "enter"){
+      els.dec.className = "decision enter";
+      els.dec.innerHTML = "<span class='tag'>enter</span> — EV " + fmtUsd(r.ev) +
+        " and P(place) " + fmtPct(r.p) + " clear both gates (EV &gt; 0, P ≥ 1%).";
+    } else {
+      els.dec.className = "decision skip";
+      var why = r.ev <= 0
+        ? "EV " + fmtUsd(r.ev) + " is not positive — the fee/crowd eats the prize."
+        : "P(place) " + fmtPct(r.p) + " is under the 1% floor — positive EV on paper, " +
+          "a lottery ticket in practice.";
+      els.dec.innerHTML = "<span class='tag'>skip-field-too-crowded</span> — " + why;
+    }
+  }
+  function setCase(name){
+    var c = CASES[name]; if(!c) return;
+    els.subs.value = c.subs; els.paid.value = c.paid;
+    els.pot.value = c.pot; els.fee.value = c.fee;
+    els.note.textContent = c.note;
+    var btns = document.querySelectorAll(".presets button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-case") === name);
+    }
+    render();
+  }
+  var btns = document.querySelectorAll(".presets button");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ setCase(this.getAttribute("data-case")); });
+  }
+  ["subs","paid","pot","fee"].forEach(function(k){
+    els[k].addEventListener("input", function(){
+      els.note.textContent = "Custom field — same pricing tool, same gates.";
+      var b = document.querySelectorAll(".presets button");
+      for(var i=0;i<b.length;i++) b[i].classList.remove("active");
+      render();
+    });
+  });
+  setCase("crowded");
+})();
+</script>
+</body>
+</html>
